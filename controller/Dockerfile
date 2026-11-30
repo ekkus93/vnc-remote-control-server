@@ -20,7 +20,7 @@ COPY docs/openapi.json ./docs/openapi.json
 RUN cargo build --locked --release --package controller-api --bin controller-api \
     && strip /workspace/target/release/controller-api
 
-FROM debian:13.6-slim@sha256:020c0d20b9880058cbe785a9db107156c3c75c2ac944a6aa7ab59f2add76a7bd AS runtime
+FROM debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS runtime
 
 ARG CONTROLLER_UID=10002
 ARG CONTROLLER_GID=10002
